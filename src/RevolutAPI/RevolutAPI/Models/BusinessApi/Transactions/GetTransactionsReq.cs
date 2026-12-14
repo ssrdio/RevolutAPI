@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using RevolutAPI.Models.Shared.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,15 +20,17 @@ namespace RevolutAPI.Models.BusinessApi.Transactions
         public int? Count { get; set; }
         [JsonProperty("from", NullValueHandling = NullValueHandling.Ignore)]
         public string Type {  get; set; }
+        [JsonProperty("state", NullValueHandling = NullValueHandling.Ignore)]
+        public List<TransactionStateEnum> State { get; set; }
 
-        public GetTransactionsReq(DateTime? from = null, DateTime? to = null, string account = null, int? count = null, string type = null)
+        public GetTransactionsReq(DateTime? from = null, DateTime? to = null, string account = null, int? count = null, string type = null, List<TransactionStateEnum> state = null)
         {
             From = from;
             To = to; 
             Account = account;
             Count = count; 
             Type = type;
-           
+            State = state;
         }
     }
 }

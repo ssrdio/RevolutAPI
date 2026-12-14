@@ -61,6 +61,11 @@ namespace RevolutAPI.OutCalls.BusinessApi
             {
                 parameters.Add($"type={request.Type}");
             }
+            if (request.State != null)
+            {
+                foreach (var state in request.State)
+                    parameters.Add($"state={state.ToString().ToLower()}");
+            }
 
             return string.Join("&", parameters);
         }
